@@ -1,0 +1,219 @@
+[
+ {
+  "id": "s1_01",
+  "scene": 1,
+  "tokoh": "Pak Ivan",
+  "teks": "Three point!"
+ },
+ {
+  "id": "s1_02",
+  "scene": 1,
+  "tokoh": "Raka",
+  "teks": "Wih... keren banget."
+ },
+ {
+  "id": "s1_03",
+  "scene": 1,
+  "tokoh": "Dika",
+  "teks": "Rak, itu buang sampah sembarangan."
+ },
+ {
+  "id": "s1_04",
+  "scene": 1,
+  "tokoh": "Raka",
+  "teks": "Tapi yang buang orang dewasa, Dik."
+ },
+ {
+  "id": "s1_05",
+  "scene": 1,
+  "tokoh": "Dika",
+  "teks": "Terus?"
+ },
+ {
+  "id": "s1_06",
+  "scene": 1,
+  "tokoh": "Raka",
+  "teks": "Berarti sudah berpengalaman."
+ },
+ {
+  "id": "s2_01",
+  "scene": 2,
+  "tokoh": "Raka",
+  "teks": "Dan Raka mencetak angka lagi!"
+ },
+ {
+  "id": "s2_02",
+  "scene": 2,
+  "tokoh": "Dika",
+  "teks": "Kamu tuh kenapa sih..."
+ },
+ {
+  "id": "s2_03",
+  "scene": 2,
+  "tokoh": "Raka",
+  "teks": "Yang ini paling cocok buat lemparan jauh."
+ },
+ {
+  "id": "s3_01",
+  "scene": 3,
+  "tokoh": "Dika",
+  "teks": "Rak, kata Bu Lia, sampah itu dibuang di tempatnya."
+ },
+ {
+  "id": "s3_02",
+  "scene": 3,
+  "tokoh": "Bu Lia",
+  "teks": "Kalau sungai penuh sampah, aliran air bisa tersumbat dan menyebabkan banjir."
+ },
+ {
+  "id": "s3_03",
+  "scene": 3,
+  "tokoh": "Raka",
+  "teks": "Ah, itu kan teori."
+ },
+ {
+  "id": "s3_04",
+  "scene": 3,
+  "tokoh": "Dika",
+  "teks": "Terus kalau banjir gimana?"
+ },
+ {
+  "id": "s3_05",
+  "scene": 3,
+  "tokoh": "Raka",
+  "teks": "Ya... tinggal lari."
+ },
+ {
+  "id": "s4_01",
+  "scene": 4,
+  "tokoh": "Ibu",
+  "teks": "Raka! Bangun! Banjir!"
+ },
+ {
+  "id": "s4_02",
+  "scene": 4,
+  "tokoh": "Raka",
+  "teks": "Lima menit lagi, Bu..."
+ },
+ {
+  "id": "s4_03",
+  "scene": 4,
+  "tokoh": "Ibu",
+  "teks": "Ini bukan alarm!"
+ },
+ {
+  "id": "s4_04",
+  "scene": 4,
+  "tokoh": "Raka",
+  "teks": "Banjir?!"
+ },
+ {
+  "id": "s5_01",
+  "scene": 5,
+  "tokoh": "Raka",
+  "teks": "Lho... ini kan bungkus yang kemarin aku buang."
+ },
+ {
+  "id": "s5_02",
+  "scene": 5,
+  "tokoh": "Raka",
+  "teks": "Bahkan nilai 40-ku ikut pulang..."
+ },
+ {
+  "id": "s5_03",
+  "scene": 5,
+  "tokoh": "Raka",
+  "teks": "Tiga angka...",
+  "catatan": "lirih"
+ },
+ {
+  "id": "s5_04",
+  "scene": 5,
+  "tokoh": "Relawan",
+  "teks": "Ayo naik, Nak! Bapak relawan, kita ke tempat aman."
+ },
+ {
+  "id": "s6_01",
+  "scene": 6,
+  "tokoh": "Dika",
+  "teks": "Rak, aku sebenarnya nggak mau bilang 'kan udah kubilang'..."
+ },
+ {
+  "id": "s6_02",
+  "scene": 6,
+  "tokoh": "Raka",
+  "teks": "Udah, Dik. Bilang aja."
+ },
+ {
+  "id": "s6_03",
+  "scene": 6,
+  "tokoh": "Dika",
+  "teks": "KAN UDAH KUBILANG!"
+ },
+ {
+  "id": "s6_04",
+  "scene": 6,
+  "tokoh": "Raka",
+  "teks": "Iya, iya... nggak usah pakai pengeras suara juga."
+ },
+ {
+  "id": "s6_05",
+  "scene": 6,
+  "tokoh": "Dika",
+  "teks": "Terus, masih mau buang sampah sembarangan?"
+ },
+ {
+  "id": "s6_06",
+  "scene": 6,
+  "tokoh": "Raka",
+  "teks": "Nggak lagi, deh. Ternyata sampahnya bisa pulang sendiri."
+ },
+ {
+  "id": "s6_07",
+  "scene": 6,
+  "tokoh": "Dika",
+  "teks": "Ya bukan pulang sendiri, Rak. Kebawa banjir!"
+ },
+ {
+  "id": "s6_08",
+  "scene": 6,
+  "tokoh": "Raka",
+  "teks": "Iya, maksudku... sekarang aku ngerti."
+ },
+ {
+  "id": "s7_01",
+  "scene": 7,
+  "tokoh": "Raka",
+  "teks": "Pak, tempat sampahnya di sana."
+ },
+ {
+  "id": "s7_02",
+  "scene": 7,
+  "tokoh": "Pak Ivan",
+  "teks": "Lho, biasanya juga masuk kok."
+ },
+ {
+  "id": "s7_03",
+  "scene": 7,
+  "tokoh": "Dika",
+  "teks": "Masuk semak-semak, Pak. Bukan tempat sampah."
+ },
+ {
+  "id": "s7_04",
+  "scene": 7,
+  "tokoh": "Pak Ivan",
+  "teks": "Oh, iya juga, ya."
+ },
+ {
+  "id": "s7_05",
+  "scene": 7,
+  "tokoh": "Anak-anak",
+  "teks": "Horeee!"
+ },
+ {
+  "id": "s7_06",
+  "scene": 7,
+  "tokoh": "Pak Ivan",
+  "teks": "Iya, iya... Bapak juga baru belajar."
+ }
+]

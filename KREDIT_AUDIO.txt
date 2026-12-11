@@ -1,0 +1,24 @@
+KREDIT AUDIO - Edukasi Sampah "One For All" (Kelompok 3, Kelas B)
+Sumber: Openverse (openverse.org). File asli diubah: dikonversi ke WAV, loudness diseragamkan, SFX dipotong.
+Suara milik kelompok (folder Kelompok 3/Audio) tidak tercantum di sini.
+
+ov_dayung: "Paddles rowing on a calm water stream" oleh brunoboselli - CC0 1.0 (domain publik) - https://freesound.org/people/brunoboselli/sounds/249707
+ov_perahu: "S29-18 Boat creaking; moving against dock.wav" oleh craigsmith - CC0 1.0 (domain publik) - https://freesound.org/people/craigsmith/sounds/675784
+ov_karung: "trash_rustling.wav" oleh philberts - CC0 1.0 (domain publik) - https://freesound.org/people/philberts/sounds/71513
+ov_sorak_anak: "Group of children cheer together_Nightingale Music Productions_12947.mp3" oleh avajoliec - CC0 1.0 (domain publik) - https://freesound.org/people/avajoliec/sounds/617526
+ov_pluk: "Cartoon - Smoochy Squeak + Plop" oleh Breviceps - CC0 1.0 (domain publik) - https://freesound.org/people/Breviceps/sounds/444494
+ov_rimshot: "Rimshot (sweet)" oleh Sajmund - CC0 1.0 (domain publik) - https://freesound.org/people/Sajmund/sounds/132418
+ov_M01 (Opening): "short ukulele loop by rea.mp3" oleh reasanka - CC0 1.0 (domain publik) - https://freesound.org/people/reasanka/sounds/383023
+ov_M02 (Scene 1, 6): "Little, happy tune - 22.10.2015" oleh cabled_mess - CC0 1.0 (domain publik) - https://freesound.org/people/cabled_mess/sounds/335361
+ov_M03 (Scene 2): "Numskull" oleh Beetlemuse - CC0 1.0 (domain publik) - https://freesound.org/people/Beetlemuse/sounds/650939
+ov_M04 (Scene 3): "Cartoon Suspense" oleh tyops - CC BY 4.0 - https://freesound.org/people/tyops/sounds/342120
+ov_M05 (Scene 4): "Scheming Weasel (slower version) (Kevin MacLeod) (ISRC USUAN1100084)" oleh Kevin MacLeod, USA - CC BY 3.0 - https://commons.wikimedia.org/w/index.php?curid=36474720
+ov_M06 (Scene 5): "Sad Piano with Strings 92 BPM.mp3" oleh Inespy - CC0 1.0 (domain publik) - https://freesound.org/people/Inespy/sounds/531080
+ov_M07 (Scene 6): "Happy Acoustic Guitar" oleh guitarman213 - CC0 1.0 (domain publik) - https://freesound.org/people/guitarman213/sounds/713738
+ov_M08 (Scene 7): "Blue Sky.mp3" oleh Sergmusic - CC0 1.0 (domain publik) - https://freesound.org/people/Sergmusic/sounds/639933
+ov_M09 (Kartu akhir): "Gentle beautiful piano music that is ideal for emotional, sad, and other scenes." oleh kjartan_abel - CC BY 4.0 - https://freesound.org/people/kjartan_abel/sounds/532774
+ov_tepuk_anak: "walla, int, russian, children, applause, recognition, approval.wav" oleh golovlev.sound - CC0 1.0 (domain publik) - https://freesound.org/people/golovlev.sound/sounds/627215
+
+Suara tokoh (Raka, Dika, Pak Ivan, Bu Lia, Ibu, Relawan): dibuat dengan ElevenLabs Text to Speech (elevenlabs.io), model Eleven Multilingual v2.
+  Raka & Dika: suara Voice Design kelompok; Pak Ivan = Bang Pateng, Bu Lia = Lestari, Ibu = Melati, Relawan = Teguh (penutur asli Indonesia dari ElevenLabs Voice Library, dipilih kelompok; take terbaik dipilih dengan Whisper).
+burung, angin (ambience taman): dibuat dengan earshot dari rekaman domain publik (tanpa atribusi wajib).

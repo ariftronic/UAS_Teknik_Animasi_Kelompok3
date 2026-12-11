@@ -1,0 +1,726 @@
+{
+ "pilihan": {
+  "s1_01": {
+   "id": "s1_01",
+   "suara": "Brian",
+   "take": "v2_0",
+   "mirip": 0.941,
+   "p_id": 0.0,
+   "dur": 0.98,
+   "teks": "Three point."
+  },
+  "s7_02": {
+   "id": "s7_02",
+   "suara": "Brian",
+   "take": "v2_0",
+   "mirip": 0.893,
+   "p_id": 0.974,
+   "dur": 2.23,
+   "teks": "Halo, biasanya juga masuk, kom."
+  },
+  "s7_04": {
+   "id": "s7_04",
+   "suara": "Brian",
+   "take": "v2_0",
+   "mirip": 0.933,
+   "p_id": 0.708,
+   "dur": 1.35,
+   "teks": "Oh iya juga, yam."
+  },
+  "s7_06": {
+   "id": "s7_06",
+   "suara": "Brian",
+   "take": "v2_0",
+   "mirip": 0.938,
+   "p_id": 0.948,
+   "dur": 2.93,
+   "teks": "Tia Iyam, Bapak juga baru belajar."
+  },
+  "s3_02": {
+   "id": "s3_02",
+   "suara": "Sarah",
+   "take": "v3_1",
+   "mirip": 0.993,
+   "p_id": 0.994,
+   "dur": 4.96,
+   "teks": "Kalau sungai penuh sampah, aliran air bisa tersumbat dan menyebabkan banjir."
+  },
+  "s4_01": {
+   "id": "s4_01",
+   "suara": "Matilda",
+   "take": "v3_0",
+   "mirip": 0.973,
+   "p_id": 0.307,
+   "dur": 2.32,
+   "teks": "Raka, Bangun, Banjir"
+  },
+  "s4_03": {
+   "id": "s4_03",
+   "suara": "Matilda",
+   "take": "v2_0",
+   "mirip": 0.968,
+   "p_id": 0.972,
+   "dur": 1.35,
+   "teks": "Ini bukan alarm!"
+  },
+  "s5_04": {
+   "id": "s5_04",
+   "suara": "Daniel",
+   "take": "v3_1",
+   "mirip": 0.978,
+   "p_id": 0.956,
+   "dur": 4.64,
+   "teks": "Ayo naik na, Bapak Relawan, kita ke tempat aman."
+  }
+ },
+ "semua": {
+  "s1_01__Brian__v2_0.mp3": {
+   "id": "s1_01",
+   "suara": "Brian",
+   "take": "v2_0",
+   "mirip": 0.941,
+   "p_id": 0.0,
+   "dur": 0.98,
+   "teks": "Three point."
+  },
+  "s1_01__Brian__v3_0.mp3": {
+   "id": "s1_01",
+   "suara": "Brian",
+   "take": "v3_0",
+   "mirip": 0.941,
+   "p_id": 0.0,
+   "dur": 1.6,
+   "teks": "Three point"
+  },
+  "s1_01__Brian__v3_1.mp3": {
+   "id": "s1_01",
+   "suara": "Brian",
+   "take": "v3_1",
+   "mirip": 0.941,
+   "p_id": 0.0,
+   "dur": 1.52,
+   "teks": "Three point."
+  },
+  "s1_01__Chris__v2_0.mp3": {
+   "id": "s1_01",
+   "suara": "Chris",
+   "take": "v2_0",
+   "mirip": 0.941,
+   "p_id": 0.0,
+   "dur": 0.74,
+   "teks": "Three point."
+  },
+  "s1_01__Chris__v3_0.mp3": {
+   "id": "s1_01",
+   "suara": "Chris",
+   "take": "v3_0",
+   "mirip": 0.941,
+   "p_id": 0.0,
+   "dur": 1.2,
+   "teks": "Three point."
+  },
+  "s1_01__Chris__v3_1.mp3": {
+   "id": "s1_01",
+   "suara": "Chris",
+   "take": "v3_1",
+   "mirip": 0.941,
+   "p_id": 0.0,
+   "dur": 1.2,
+   "teks": "Three point."
+  },
+  "s1_01__Eric__v2_0.mp3": {
+   "id": "s1_01",
+   "suara": "Eric",
+   "take": "v2_0",
+   "mirip": 0.941,
+   "p_id": 0.0,
+   "dur": 0.93,
+   "teks": "Three point."
+  },
+  "s1_01__Eric__v3_0.mp3": {
+   "id": "s1_01",
+   "suara": "Eric",
+   "take": "v3_0",
+   "mirip": 0.625,
+   "p_id": 0.0,
+   "dur": 1.04,
+   "teks": "3 point"
+  },
+  "s1_01__Eric__v3_1.mp3": {
+   "id": "s1_01",
+   "suara": "Eric",
+   "take": "v3_1",
+   "mirip": 0.941,
+   "p_id": 0.0,
+   "dur": 1.12,
+   "teks": "Three point!"
+  },
+  "s3_02__Alice__v2_0.mp3": {
+   "id": "s3_02",
+   "suara": "Alice",
+   "take": "v2_0",
+   "mirip": 0.986,
+   "p_id": 0.931,
+   "dur": 5.02,
+   "teks": "Kalau sungai penuh sampah, aliran air bisa tersumba dan menyebabkan banjir."
+  },
+  "s3_02__Alice__v3_0.mp3": {
+   "id": "s3_02",
+   "suara": "Alice",
+   "take": "v3_0",
+   "mirip": 0.993,
+   "p_id": 0.863,
+   "dur": 5.2,
+   "teks": "Kalau sungai penuh sampah, aliran air bisa tersumbat dan menyebabkan banjir."
+  },
+  "s3_02__Alice__v3_1.mp3": {
+   "id": "s3_02",
+   "suara": "Alice",
+   "take": "v3_1",
+   "mirip": 0.993,
+   "p_id": 0.661,
+   "dur": 5.44,
+   "teks": "Kalau sungai penuh sampah, aliran air bisa tersumbat dan menyebabkan banjir."
+  },
+  "s3_02__Matilda__v2_0.mp3": {
+   "id": "s3_02",
+   "suara": "Matilda",
+   "take": "v2_0",
+   "mirip": 0.98,
+   "p_id": 0.994,
+   "dur": 4.74,
+   "teks": "Kalau sungai penusampah, aliran air bisa tersumbat dan menyebabkan banjir."
+  },
+  "s3_02__Matilda__v3_0.mp3": {
+   "id": "s3_02",
+   "suara": "Matilda",
+   "take": "v3_0",
+   "mirip": 0.993,
+   "p_id": 0.983,
+   "dur": 4.72,
+   "teks": "Kalau sungai penuh sampah, aliran air bisa tersumbat dan menyebabkan banjir."
+  },
+  "s3_02__Matilda__v3_1.mp3": {
+   "id": "s3_02",
+   "suara": "Matilda",
+   "take": "v3_1",
+   "mirip": 0.993,
+   "p_id": 0.988,
+   "dur": 4.72,
+   "teks": "Kalau sungai penuh sampah, aliran air bisa tersumbat dan menyebabkan banjir."
+  },
+  "s3_02__Sarah__v2_0.mp3": {
+   "id": "s3_02",
+   "suara": "Sarah",
+   "take": "v2_0",
+   "mirip": 0.681,
+   "p_id": 0.676,
+   "dur": 5.39,
+   "teks": "Wenglautongaipunosaapas, Aliran Air Bisantroba Desperyabakan Chobanjir."
+  },
+  "s3_02__Sarah__v3_0.mp3": {
+   "id": "s3_02",
+   "suara": "Sarah",
+   "take": "v3_0",
+   "mirip": 0.993,
+   "p_id": 0.989,
+   "dur": 4.72,
+   "teks": "Kalau sungai penuh sampah, aliran air bisa tersumbat dan menyebabkan banjir."
+  },
+  "s3_02__Sarah__v3_1.mp3": {
+   "id": "s3_02",
+   "suara": "Sarah",
+   "take": "v3_1",
+   "mirip": 0.993,
+   "p_id": 0.994,
+   "dur": 4.96,
+   "teks": "Kalau sungai penuh sampah, aliran air bisa tersumbat dan menyebabkan banjir."
+  },
+  "s4_01__Bella__v2_0.mp3": {
+   "id": "s4_01",
+   "suara": "Bella",
+   "take": "v2_0",
+   "mirip": 0.19,
+   "p_id": 0.0,
+   "dur": 1.9,
+   "teks": "락아! 방원, 반지엘!"
+  },
+  "s4_01__Bella__v3_0.mp3": {
+   "id": "s4_01",
+   "suara": "Bella",
+   "take": "v3_0",
+   "mirip": 0.769,
+   "p_id": 0.0,
+   "dur": 2.72,
+   "teks": "Rocka! Bangoon! Benjir!"
+  },
+  "s4_01__Bella__v3_1.mp3": {
+   "id": "s4_01",
+   "suara": "Bella",
+   "take": "v3_1",
+   "mirip": 0.895,
+   "p_id": 0.0,
+   "dur": 2.56,
+   "teks": "Rekha, Bangun, Banjir"
+  },
+  "s4_01__Lily__v2_0.mp3": {
+   "id": "s4_01",
+   "suara": "Lily",
+   "take": "v2_0",
+   "mirip": 0.19,
+   "p_id": 0.0,
+   "dur": 2.09,
+   "teks": "락카! 방운 반지!"
+  },
+  "s4_01__Lily__v3_0.mp3": {
+   "id": "s4_01",
+   "suara": "Lily",
+   "take": "v3_0",
+   "mirip": 0.973,
+   "p_id": 0.0,
+   "dur": 2.32,
+   "teks": "Raka, Bangun, Banjir."
+  },
+  "s4_01__Lily__v3_1.mp3": {
+   "id": "s4_01",
+   "suara": "Lily",
+   "take": "v3_1",
+   "mirip": 0.778,
+   "p_id": 0.0,
+   "dur": 2.64,
+   "teks": "Raka, Pamun, Panjir."
+  },
+  "s4_01__Matilda__v2_0.mp3": {
+   "id": "s4_01",
+   "suara": "Matilda",
+   "take": "v2_0",
+   "mirip": 0.973,
+   "p_id": 0.0,
+   "dur": 1.67,
+   "teks": "Raka Bangun Banjir."
+  },
+  "s4_01__Matilda__v3_0.mp3": {
+   "id": "s4_01",
+   "suara": "Matilda",
+   "take": "v3_0",
+   "mirip": 0.973,
+   "p_id": 0.307,
+   "dur": 2.32,
+   "teks": "Raka, Bangun, Banjir"
+  },
+  "s4_01__Matilda__v3_1.mp3": {
+   "id": "s4_01",
+   "suara": "Matilda",
+   "take": "v3_1",
+   "mirip": 0.947,
+   "p_id": 0.0,
+   "dur": 2.56,
+   "teks": "Raka! Bangun! Bangjir!"
+  },
+  "s4_03__Bella__v2_0.mp3": {
+   "id": "s4_03",
+   "suara": "Bella",
+   "take": "v2_0",
+   "mirip": 0.968,
+   "p_id": 0.903,
+   "dur": 1.25,
+   "teks": "Ini bukan alarm."
+  },
+  "s4_03__Bella__v3_0.mp3": {
+   "id": "s4_03",
+   "suara": "Bella",
+   "take": "v3_0",
+   "mirip": 0.839,
+   "p_id": 0.0,
+   "dur": 1.68,
+   "teks": "Any Bukan alarm?"
+  },
+  "s4_03__Bella__v3_1.mp3": {
+   "id": "s4_03",
+   "suara": "Bella",
+   "take": "v3_1",
+   "mirip": 0.667,
+   "p_id": 0.0,
+   "dur": 1.76,
+   "teks": "Any book on alarm?"
+  },
+  "s4_03__Lily__v2_0.mp3": {
+   "id": "s4_03",
+   "suara": "Lily",
+   "take": "v2_0",
+   "mirip": 0.968,
+   "p_id": 0.86,
+   "dur": 1.25,
+   "teks": "Ini bukan alarm."
+  },
+  "s4_03__Lily__v3_0.mp3": {
+   "id": "s4_03",
+   "suara": "Lily",
+   "take": "v3_0",
+   "mirip": 0.222,
+   "p_id": 0.0,
+   "dur": 2.0,
+   "teks": "इने बुक्कान अलार्म"
+  },
+  "s4_03__Lily__v3_1.mp3": {
+   "id": "s4_03",
+   "suara": "Lily",
+   "take": "v3_1",
+   "mirip": 0.222,
+   "p_id": 0.0,
+   "dur": 2.48,
+   "teks": "اني بوكان الالارم"
+  },
+  "s4_03__Matilda__v2_0.mp3": {
+   "id": "s4_03",
+   "suara": "Matilda",
+   "take": "v2_0",
+   "mirip": 0.968,
+   "p_id": 0.972,
+   "dur": 1.35,
+   "teks": "Ini bukan alarm!"
+  },
+  "s4_03__Matilda__v3_0.mp3": {
+   "id": "s4_03",
+   "suara": "Matilda",
+   "take": "v3_0",
+   "mirip": 0.938,
+   "p_id": 0.861,
+   "dur": 1.68,
+   "teks": "Ini bukan alarem!"
+  },
+  "s4_03__Matilda__v3_1.mp3": {
+   "id": "s4_03",
+   "suara": "Matilda",
+   "take": "v3_1",
+   "mirip": 0.938,
+   "p_id": 0.953,
+   "dur": 1.6,
+   "teks": "Ini bukan alarum!"
+  },
+  "s5_04__Bill__v2_0.mp3": {
+   "id": "s5_04",
+   "suara": "Bill",
+   "take": "v2_0",
+   "mirip": 0.968,
+   "p_id": 0.0,
+   "dur": 4.46,
+   "teks": "Ayo naik! Nah, Bapak Relawan, kita ke tempat aman."
+  },
+  "s5_04__Bill__v3_0.mp3": {
+   "id": "s5_04",
+   "suara": "Bill",
+   "take": "v3_0",
+   "mirip": 0.956,
+   "p_id": 0.786,
+   "dur": 3.2,
+   "teks": "Ayo naik na Baparelawan kita ke tempat aman"
+  },
+  "s5_04__Bill__v3_1.mp3": {
+   "id": "s5_04",
+   "suara": "Bill",
+   "take": "v3_1",
+   "mirip": 0.979,
+   "p_id": 0.733,
+   "dur": 3.92,
+   "teks": "Ayo naik naik. Bapak relawan kita ke tempat aman."
+  },
+  "s5_04__Brian__v2_0.mp3": {
+   "id": "s5_04",
+   "suara": "Brian",
+   "take": "v2_0",
+   "mirip": 0.978,
+   "p_id": 0.949,
+   "dur": 2.83,
+   "teks": "ayo naik na, bapak relawan, kita ke tempat aman"
+  },
+  "s5_04__Brian__v3_0.mp3": {
+   "id": "s5_04",
+   "suara": "Brian",
+   "take": "v3_0",
+   "mirip": 0.978,
+   "p_id": 0.715,
+   "dur": 4.8,
+   "teks": "Ayo naik na, Bapak Relawan, kita ke tempat aman."
+  },
+  "s5_04__Brian__v3_1.mp3": {
+   "id": "s5_04",
+   "suara": "Brian",
+   "take": "v3_1",
+   "mirip": 0.978,
+   "p_id": 0.0,
+   "dur": 4.08,
+   "teks": "Ayo naik na Bapak relawan kita ke tempat aman."
+  },
+  "s5_04__Daniel__v2_0.mp3": {
+   "id": "s5_04",
+   "suara": "Daniel",
+   "take": "v2_0",
+   "mirip": 0.978,
+   "p_id": 0.943,
+   "dur": 3.44,
+   "teks": "Ayo naik na, Bapak Relawan, kita ke tempat aman."
+  },
+  "s5_04__Daniel__v3_0.mp3": {
+   "id": "s5_04",
+   "suara": "Daniel",
+   "take": "v3_0",
+   "mirip": 0.978,
+   "p_id": 0.853,
+   "dur": 4.56,
+   "teks": "Ayo naik na. Bapak relawan, kita ke tempat aman."
+  },
+  "s5_04__Daniel__v3_1.mp3": {
+   "id": "s5_04",
+   "suara": "Daniel",
+   "take": "v3_1",
+   "mirip": 0.978,
+   "p_id": 0.956,
+   "dur": 4.64,
+   "teks": "Ayo naik na, Bapak Relawan, kita ke tempat aman."
+  },
+  "s7_02__Brian__v2_0.mp3": {
+   "id": "s7_02",
+   "suara": "Brian",
+   "take": "v2_0",
+   "mirip": 0.893,
+   "p_id": 0.974,
+   "dur": 2.23,
+   "teks": "Halo, biasanya juga masuk, kom."
+  },
+  "s7_02__Brian__v3_0.mp3": {
+   "id": "s7_02",
+   "suara": "Brian",
+   "take": "v3_0",
+   "mirip": 0.906,
+   "p_id": 0.706,
+   "dur": 2.0,
+   "teks": "Lo, biasanya juga masuk ke..."
+  },
+  "s7_02__Brian__v3_1.mp3": {
+   "id": "s7_02",
+   "suara": "Brian",
+   "take": "v3_1",
+   "mirip": 0.945,
+   "p_id": 0.791,
+   "dur": 2.08,
+   "teks": "Loh, biasanya juga masuk kok?"
+  },
+  "s7_02__Chris__v2_0.mp3": {
+   "id": "s7_02",
+   "suara": "Chris",
+   "take": "v2_0",
+   "mirip": 0.281,
+   "p_id": 0.0,
+   "dur": 1.53,
+   "teks": "Love, signer du gamme à socotte."
+  },
+  "s7_02__Chris__v3_0.mp3": {
+   "id": "s7_02",
+   "suara": "Chris",
+   "take": "v3_0",
+   "mirip": 0.731,
+   "p_id": 0.0,
+   "dur": 2.08,
+   "teks": "lo, biasa ne juga massoco"
+  },
+  "s7_02__Chris__v3_1.mp3": {
+   "id": "s7_02",
+   "suara": "Chris",
+   "take": "v3_1",
+   "mirip": 0.963,
+   "p_id": 0.976,
+   "dur": 2.08,
+   "teks": "lo biasanya juga masuk kok"
+  },
+  "s7_02__Eric__v2_0.mp3": {
+   "id": "s7_02",
+   "suara": "Eric",
+   "take": "v2_0",
+   "mirip": 0.963,
+   "p_id": 0.768,
+   "dur": 1.63,
+   "teks": "Lo biasanya juga masuk kok."
+  },
+  "s7_02__Eric__v3_0.mp3": {
+   "id": "s7_02",
+   "suara": "Eric",
+   "take": "v3_0",
+   "mirip": 0.963,
+   "p_id": 0.951,
+   "dur": 1.84,
+   "teks": "lo biasanya juga masuk kok"
+  },
+  "s7_02__Eric__v3_1.mp3": {
+   "id": "s7_02",
+   "suara": "Eric",
+   "take": "v3_1",
+   "mirip": 0.963,
+   "p_id": 0.513,
+   "dur": 2.08,
+   "teks": "Lo biasanya juga masuk kok"
+  },
+  "s7_04__Brian__v2_0.mp3": {
+   "id": "s7_04",
+   "suara": "Brian",
+   "take": "v2_0",
+   "mirip": 0.933,
+   "p_id": 0.708,
+   "dur": 1.35,
+   "teks": "Oh iya juga, yam."
+  },
+  "s7_04__Brian__v3_0.mp3": {
+   "id": "s7_04",
+   "suara": "Brian",
+   "take": "v3_0",
+   "mirip": 0.69,
+   "p_id": 0.0,
+   "dur": 1.92,
+   "teks": "Oh, ia de Ugaia."
+  },
+  "s7_04__Brian__v3_1.mp3": {
+   "id": "s7_04",
+   "suara": "Brian",
+   "take": "v3_1",
+   "mirip": 0.714,
+   "p_id": 0.0,
+   "dur": 2.24,
+   "teks": "Oh, e adjuga-ya!"
+  },
+  "s7_04__Chris__v2_0.mp3": {
+   "id": "s7_04",
+   "suara": "Chris",
+   "take": "v2_0",
+   "mirip": 0.0,
+   "p_id": 0.0,
+   "dur": 1.3,
+   "teks": "噢,也就這樣,也"
+  },
+  "s7_04__Chris__v3_0.mp3": {
+   "id": "s7_04",
+   "suara": "Chris",
+   "take": "v3_0",
+   "mirip": 0.8,
+   "p_id": 0.0,
+   "dur": 1.92,
+   "teks": "Oh, ia julgar, ia."
+  },
+  "s7_04__Chris__v3_1.mp3": {
+   "id": "s7_04",
+   "suara": "Chris",
+   "take": "v3_1",
+   "mirip": 0.812,
+   "p_id": 0.0,
+   "dur": 2.48,
+   "teks": "Oh. Yeah, Juga, yeah."
+  },
+  "s7_04__Eric__v2_0.mp3": {
+   "id": "s7_04",
+   "suara": "Eric",
+   "take": "v2_0",
+   "mirip": 0.69,
+   "p_id": 0.0,
+   "dur": 1.07,
+   "teks": "Oh, ia de Ugaia."
+  },
+  "s7_04__Eric__v3_0.mp3": {
+   "id": "s7_04",
+   "suara": "Eric",
+   "take": "v3_0",
+   "mirip": 0.571,
+   "p_id": 0.0,
+   "dur": 2.8,
+   "teks": "Oh, eu juguei, é?"
+  },
+  "s7_04__Eric__v3_1.mp3": {
+   "id": "s7_04",
+   "suara": "Eric",
+   "take": "v3_1",
+   "mirip": 0.343,
+   "p_id": 0.0,
+   "dur": 2.48,
+   "teks": "Oh, heard you guy, huh?"
+  },
+  "s7_06__Brian__v2_0.mp3": {
+   "id": "s7_06",
+   "suara": "Brian",
+   "take": "v2_0",
+   "mirip": 0.938,
+   "p_id": 0.948,
+   "dur": 2.93,
+   "teks": "Tia Iyam, Bapak juga baru belajar."
+  },
+  "s7_06__Brian__v3_0.mp3": {
+   "id": "s7_06",
+   "suara": "Brian",
+   "take": "v3_0",
+   "mirip": 0.9,
+   "p_id": 0.0,
+   "dur": 4.16,
+   "teks": "Ia, Ia, Bapa Juga Baru Bladjar."
+  },
+  "s7_06__Brian__v3_1.mp3": {
+   "id": "s7_06",
+   "suara": "Brian",
+   "take": "v3_1",
+   "mirip": 0.899,
+   "p_id": 0.889,
+   "dur": 4.56,
+   "teks": "Ha ha, iya iya. Bapak juga baru belajar."
+  },
+  "s7_06__Chris__v2_0.mp3": {
+   "id": "s7_06",
+   "suara": "Chris",
+   "take": "v2_0",
+   "mirip": 0.984,
+   "p_id": 0.976,
+   "dur": 2.14,
+   "teks": "Iya, iya. Bapak juga baru belajar."
+  },
+  "s7_06__Chris__v3_0.mp3": {
+   "id": "s7_06",
+   "suara": "Chris",
+   "take": "v3_0",
+   "mirip": 0.951,
+   "p_id": 0.989,
+   "dur": 3.52,
+   "teks": "Ya, ya. Bapak juga baru belajar."
+  },
+  "s7_06__Chris__v3_1.mp3": {
+   "id": "s7_06",
+   "suara": "Chris",
+   "take": "v3_1",
+   "mirip": 0.857,
+   "p_id": 0.876,
+   "dur": 3.6,
+   "teks": "Ha, iya-ya. Papa juga baru belajar."
+  },
+  "s7_06__Eric__v2_0.mp3": {
+   "id": "s7_06",
+   "suara": "Eric",
+   "take": "v2_0",
+   "mirip": 0.984,
+   "p_id": 0.994,
+   "dur": 2.41,
+   "teks": "Iya iya, Bapak juga baru belajar."
+  },
+  "s7_06__Eric__v3_0.mp3": {
+   "id": "s7_06",
+   "suara": "Eric",
+   "take": "v3_0",
+   "mirip": 0.939,
+   "p_id": 0.901,
+   "dur": 4.64,
+   "teks": "Ha, iya, iya. Bapak juga baru belajar."
+  },
+  "s7_06__Eric__v3_1.mp3": {
+   "id": "s7_06",
+   "suara": "Eric",
+   "take": "v3_1",
+   "mirip": 0.229,
+   "p_id": 0.0,
+   "dur": 4.56,
+   "teks": "यह यह बपा जूगबरुबलाजर"
+  }
+ }
+}
