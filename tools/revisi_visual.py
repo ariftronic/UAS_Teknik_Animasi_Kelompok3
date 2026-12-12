@@ -389,18 +389,17 @@ def suasana(data):
     # Pesan akhir: kartu lebih besar, di tengah langit (warga berdiri di kiri/kanan bawah)
     tulis("KARTU_Akhir_Teks_Besar.svg", '<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="330" viewBox="0 0 1240 330">'
           '<rect width="1240" height="330" rx="48" fill="#ffffff" opacity="0.92"/>'
-          # Arial: ada di Animate & Chrome (Arial Rounded tidak terpasang -> jatuh ke font serif / melebar di FLA)
-          '<text x="620" y="140" font-family="Arial" font-weight="bold" font-size="70" fill="#264653" text-anchor="middle">Buang sampah pada tempatnya.</text>'
-          '<text x="620" y="268" font-family="Arial" font-weight="bold" font-size="96" fill="#e76f51" text-anchor="middle">One for all.</text></svg>')
+          '<text x="620" y="140" font-family="Segoe UI" font-weight="bold" font-size="64" fill="#264653" text-anchor="middle">Yuk, buang sampah di tempatnya!</text>'
+          '<text x="620" y="268" font-family="Segoe UI" font-weight="bold" font-size="96" fill="#e76f51" text-anchor="middle">One for all.</text></svg>')
     data["ukuran"]["KARTU_Akhir_Teks_Besar.svg"] = [1240, 330]
     # Kartu kelompok: menggantikan kartu pesan di paruh kedua kartu akhir (pergantian diatur hidup())
     nama_anggota = (("Mahardika Yumna W.", "K3525032"), ("Muhammad Nur Arif", "K3525034"),
                     ("Aksya Nayla Fitriana", "K3525047"), ("Arindya Aulia Wardah", "K3525050"))
     tulis("KARTU_Kelompok.svg", '<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="440" viewBox="0 0 1240 440">'
           '<rect width="1240" height="440" rx="48" fill="#ffffff" opacity="0.94"/>'
-          '<text x="620" y="88" font-family="Arial" font-weight="bold" font-size="62" fill="#264653" text-anchor="middle">Kelompok 3 · Kelas B</text>'
-          '<text x="620" y="142" font-family="Arial" font-size="34" fill="#e76f51" text-anchor="middle">UAS Teknik Animasi 2D</text>'
-          + "".join(f'<text x="620" y="{212 + i * 56}" font-family="Arial" font-size="40" fill="#264653" text-anchor="middle">{n} ({nim})</text>'
+          '<text x="620" y="88" font-family="Segoe UI" font-weight="bold" font-size="62" fill="#264653" text-anchor="middle">Kelompok 3 · Kelas B</text>'
+          '<text x="620" y="142" font-family="Segoe UI" font-size="34" fill="#e76f51" text-anchor="middle">UAS Teknik Animasi 2D</text>'
+          + "".join(f'<text x="620" y="{212 + i * 56}" font-family="Segoe UI" font-size="40" fill="#264653" text-anchor="middle">{n} ({nim})</text>'
                     for i, (n, nim) in enumerate(nama_anggota)) + '</svg>')
     data["ukuran"]["KARTU_Kelompok.svg"] = [1240, 440]
     kartu = data["scenes"]["Kartu_Akhir"]
@@ -426,7 +425,7 @@ def kamar_dekor(data):
            # poster basket di atas kasur
            '<rect x="600" y="250" width="250" height="190" rx="8" fill="#f4e3c3" stroke="#8a6a48" stroke-width="8"/>'
            '<circle cx="725" cy="330" r="52" fill="#e8892b"/><path d="M673 330H777M725 278V382M688 293Q725 330 688 367M762 293Q725 330 762 367" stroke="#5a3214" stroke-width="5" fill="none"/>'
-           '<text x="725" y="420" font-family="Arial Rounded MT Bold" font-size="26" fill="#2f4a6e" text-anchor="middle">THREE POINT!</text>'
+           '<text x="725" y="420" font-family="Segoe UI" font-weight="bold" font-size="26" fill="#2f4a6e" text-anchor="middle">THREE POINT!</text>'
            # jam dinding 06.00
            '<circle cx="1000" cy="200" r="56" fill="#fdfaf2" stroke="#6b4a2e" stroke-width="8"/>'
            + "".join(f'<circle cx="{1000 + 42 * __import__("math").sin(k * 0.5236):.1f}" cy="{200 - 42 * __import__("math").cos(k * 0.5236):.1f}" r="4" fill="#6b4a2e"/>' for k in range(12)) +
@@ -580,6 +579,16 @@ def teras_dekat(data):
     raka["frames"][0:1] = [kunci(0, 24, [keluar]), kunci(24, 120, [keluar], "motion"), kunci(144, awal["d"] - 144, awal["el"])]
 
 
+def duduk_perahu(data):
+    # Sembunyikan sepatu di balik lambung dan beri jarak antara wajah anak.
+    for layer in data["scenes"]["Scene_6"]["layers"]:
+        if layer["nama"] in ("Raka", "Dika", "Pendayung"):
+            for frame in layer["frames"]:
+                for el in frame["el"]:
+                    el["m"][5] += 24
+                    el["m"][4] += {"Raka": -14, "Dika": 14, "Pendayung": 0}[layer["nama"]]
+
+
 def main():
     data = json.loads((ROOT / "src/fla_timeline.json").read_text(encoding="utf-8"))
     for n, scene in data["scenes"].items():
@@ -656,6 +665,7 @@ def main():
     beri_kanvas(data)
     for n in [n for n in data["ukuran"] if re.search(r"_(Tas|Piyama|Kasual|Pelampung|Teman)\.svg$", n)]:
         __import__("kedip").rapikan_mulut(n)  # sebelum varian 3/4 & kedip/mulut dibuat dari pose ini
+    duduk_perahu(data)
     hadap(data)
     __import__("kedip").buat_kedip(data)  # varian mata tertutup; jadwal kedip di hidup()
     assert sum(s["durasi"] for s in data["scenes"].values()) == 5040

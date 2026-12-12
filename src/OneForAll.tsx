@@ -54,6 +54,7 @@ export const bicaraPada = (r: Rencana, f: number): Record<string, number> => {
 export const kameraPada = (nama: string, r: Rencana, f: number): number[] => {
   let w = 0, x = 960, y = 540;
   for (const b of r.baris) {
+    if (["s1_01", "s1_05", "s5_04", "s6_02", "s6_03"].includes(b.id)) continue;
     const u = interpolate(f, [b.mulai - 8, b.mulai + 4, b.mulai + b.len - 2, b.mulai + b.len + 10], [0, 1, 1, 0], klem);
     if (u <= w) continue;
     const tengah = keFla(r, b.mulai + b.len / 2), pos: number[][] = [];

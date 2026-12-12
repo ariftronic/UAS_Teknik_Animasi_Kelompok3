@@ -90,7 +90,7 @@ const scenes = RENCANA.map(({cfg, r}) => {
 // FFmpeg lengkap di PATH (build bawaan Remotion minimal); audio diambil dari render revisi.
 const ffmpeg = spawnSync("ffmpeg", ["-version"]).status === 0 ? "ffmpeg"
   : path.join(path.dirname(require.resolve("@remotion/compositor-win32-x64-msvc/package.json")), "ffmpeg.exe");
-const video = require("node:fs").existsSync("out/one_for_all_revisi.mp4") ? "out/one_for_all_revisi.mp4" : "out/one_for_all.mp4";
+const video = process.argv[2] ?? "out/one_for_all.mp4";
 for (const {frame, duration, audio} of scenes) {
   const result = spawnSync(ffmpeg, ["-y", "-v", "error", "-i", video,
     "-af", `aresample=48000,atrim=start_sample=${frame * 2000}:end_sample=${(frame+duration)*2000},asetpts=PTS-STARTPTS,aresample=44100`,

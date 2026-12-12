@@ -50,7 +50,10 @@ export const elemenPada = (layer: Layer, f: number): El[] => {
   const k = layer.frames[idx];
   const next = layer.frames[idx + 1];
   if (!k.tw || !next || next.i !== k.i + k.d || next.el.length !== k.el.length) return k.el;
-  const t = easeAnimate((f - k.i) / k.d, k.ease);
+  const progress = (f - k.i) / k.d;
+  const t = layer.nama === "Mask_Judul" || layer.nama === "Mask_Transisi"
+    ? progress * progress * (3 - 2 * progress)
+    : easeAnimate(progress, k.ease);
   return k.el.map((s, j) => {
     const e = next.el[j];
     if ("rect" in s && "rect" in e) return { ...s, rect: s.rect.map((v, q) => lerp(v, e.rect[q], t)) };
@@ -101,7 +104,7 @@ const gerakLayer = (els: El[], vf: number, bicara: number, fase: number): React.
   // bicara = keras-pelan suara per frame (tools/amplitudo_vo.json), jadi diam saat jeda
   const sy = 1 + 0.006 * napas + bicara * 0.022;
   const sx = 1 - 0.004 * napas - bicara * 0.012; // volume tetap: melebar saat memendek
-  return { transformOrigin: `${kx}px ${ky}px`, transform: `translateY(${-bicara * 6}px) scale(${sx}, ${sy})` };
+  return { transformOrigin: `${kx}px ${ky}px`, transform: `scale(${sx}, ${sy})` };
 };
 
 // Siklus jalan: saat pose berjalan berpindah tempat, frame langkah dipilih dari jarak tempuh

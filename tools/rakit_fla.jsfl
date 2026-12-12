@@ -91,6 +91,10 @@ try {
                 for (var j = 0; j < elements.length; j++) {
                     var asset = elements[j].n;
                     if (!asset || imported[asset]) continue;
+                    if (/^KARTU_(Kelompok|Akhir_Teks.*)\.svg$/.test(asset) && doc.library.itemExists(asset)) {
+                        doc.library.selectItem(asset);
+                        doc.library.renameItem("UTS_" + asset);
+                    }
                     if (!doc.library.itemExists(asset)) {
                         doc.importFile(root + "public/aset/" + encodeURIComponent(asset), true, false, false);
                         if (!doc.library.itemExists(asset)) throw "Impor gagal: " + asset;
@@ -165,8 +169,7 @@ try {
         doc.timelines[s].name = scenes[s].name; // renameScene() diam-diam gagal di Animate 2023
     }
     doc.editScene(0);
-    // C: sempit: simpan di D: dulu, lalu salin ke out/ (cp D:/remotion-tmp/One_For_All_Revisi.fla out/)
-    var target = FLfile.exists("file:///D|/remotion-tmp") ? "file:///D|/remotion-tmp/One_For_All_Revisi_" + new Date().getTime() + ".fla" : out + "One_For_All_Revisi.fla"; // nama unik: FLA lama yg masih terbuka tidak menghalangi simpan
+    var target = out + "One_For_All_UAS.fla";
     if (!fl.saveDocument(doc, target)) throw "Simpan gagal";
     fl.closeDocument(doc, false);
     doc = fl.openDocument(target);
