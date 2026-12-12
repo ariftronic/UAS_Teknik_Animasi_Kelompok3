@@ -68,7 +68,21 @@ export const kameraPada = (nama: string, r: Rencana, f: number): number[] => {
   }
   const e = w * w * (3 - 2 * w), s = 1 + 0.16 * e;
   const batas = (v: number, lo: number) => Math.min(0, Math.max(lo, v));
-  return [s, batas(960 - s * x, 1920 * (1 - s)) * e, batas(430 - s * y, 1080 * (1 - s)) * e];
+  // Exaggeration + timing "KAN UDAH KUBILANG!": punch-in 1.35x dalam 3 frame ke badan atas Dika, tahan, kembali
+  // dalam 10 frame; guncangan meredam 10 frame. Elemen ke-4 = alpha garis kejut (layer Garis_Kejut di hidup()).
+  const k = nama === "Scene_6" ? r.baris.find((b) => b.id === "s6_03") : undefined;
+  const p = k ? interpolate(f, [k.mulai, k.mulai + 3, k.mulai + k.len, k.mulai + k.len + 10], [0, 1, 1, 0], klem) : 0;
+  if (k && p > 0) {
+    const dika = SCENES[nama].layers.find((l) => l.nama === "Dika")!;
+    const el = elemenPada(dika, keFla(r, k.mulai + 2)).find((e) => "n" in e && e.n.startsWith("CHR_"));
+    if (el && "n" in el) {
+      const [ew, eh] = UKURAN[el.n] ?? [300, 550], [dx, dy] = titik(el.m, [ew / 2, eh * 0.3]);
+      const pe = p * p * (3 - 2 * p), s2 = 1 + 0.35 * pe, redam = Math.min(1, Math.max(0, 1 - (f - k.mulai) / 10));
+      return [s2, batas(960 - s2 * dx + 10 * Math.sin(f * 2.7) * redam, 1920 * (1 - s2)),
+        batas(430 - s2 * dy + 7 * Math.cos(f * 3.3) * redam, 1080 * (1 - s2)), pe];
+    }
+  }
+  return [s, batas(960 - s * x, 1920 * (1 - s)) * e, batas(430 - s * y, 1080 * (1 - s)) * e, 0];
 };
 
 // bentuk mulut (vokal A/I/U/E/O, "" = tertutup) tiap layer yang sedang bicara di frame f; dipakai juga siapkan_animate.cjs

@@ -186,6 +186,14 @@ export const hidup = (scene: string, l: Layer, vf: number, els: El[], durasi: nu
         out = geser(els, 0, ayun(MENGAPUNG[l.nama], MENGAPUNG[l.nama] ? 4 : 5));
     }
   }
+  if (l.nama === "Garis_Kejut") { // muncul hanya selama "KAN UDAH KUBILANG!" (alpha dari kameraPada), berdenyut tiap 2 frame
+    const k = 1 + 0.05 * (Math.floor(t / 2) % 2);
+    out = pudarkan(out.map((e) => {
+      if (!("n" in e)) return e;
+      const [w, h] = UKURAN[e.n] ?? [1000, 1000], cx = e.m[4] + (e.m[0] * w) / 2, cy = e.m[5] + (e.m[3] * h) / 2;
+      return { ...e, m: [e.m[0] * k, e.m[1], e.m[2], e.m[3] * k, cx + (e.m[4] - cx) * k, cy + (e.m[5] - cy) * k] };
+    }), kam?.[3] ?? 0);
+  }
   if (scene === "Scene_4") {
     if (l.nama === "Hujan_Jendela") out = geser(out, 0, (t * 16) % 120); // tegak saja: lebar pola pas menutup kaca
     if (l.nama === "Tirai") { // tirai mengembang tertiup angin: skala & miring kecil berporos di rel atas jendela

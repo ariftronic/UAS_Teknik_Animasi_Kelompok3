@@ -512,6 +512,80 @@ def hadap(data):
     print("hadap 3/4:", len([v for v in buatan.values() if v]), "varian")
 
 
+def sambung_s5_s6(data):
+    """S5 -> S6 tanpa tokoh muncul tiba-tiba: Dika sudah ikut di perahu sejak perahu masuk di S5 (posisi relatif perahu
+    sama dengan awal S6), dan Ibu keluar dari pintu (dari dalam rumah yang gelap ke ambang) saat perahu tiba."""
+    s5, s6 = data["scenes"]["Scene_5"], data["scenes"]["Scene_6"]
+    L6 = {l["nama"]: l for l in s6["layers"]}
+    l5 = s5["layers"]
+    perahu5 = next(l for l in l5 if l["nama"] == "Perahu")
+    p6 = next(k for k in L6["Perahu"]["frames"] if k["el"])["el"][0]["m"]
+    dika6 = next(k for k in L6["Dika"]["frames"] if k["el"])["el"][0]
+    dx, dy = dika6["m"][4] - p6[4], dika6["m"][5] - p6[5]
+    dika = [kunci(k["i"], k["d"], [dict(dika6, m=[*dika6["m"][:4], k["el"][0]["m"][4] + dx, k["el"][0]["m"][5] + dy])] if k["el"] else [],
+                  k["tw"], k["ease"]) for k in perahu5["frames"]]
+    l5.insert(l5.index(perahu5) + 1, {"nama": "Dika", "tipe": "", "induk": None, "frames": dika})  # di belakang bibir perahu
+    ibu6 = L6["Ibu"]["frames"][0]["el"][0]
+    sk, (w, h) = ibu6["m"][0], data["ukuran"][ibu6["n"]]
+    kaki_x, kaki_y = ibu6["m"][4] + sk * w / 2, ibu6["m"][5] + sk * h
+    dalam = dict(ibu6, m=[sk * 0.88, 0, 0, sk * 0.88, kaki_x - sk * 0.88 * w / 2, kaki_y - 6 - sk * 0.88 * h], a=0)
+    datang, lama = 640, 24  # perahu sudah terlihat datang (masuk FLA 600); bagian 528-680 berkecepatan normal: 1 detik
+    bg = next(i for i, l in enumerate(l5) if l["nama"] == "BG")
+    l5.insert(bg, {"nama": "Ibu", "tipe": "", "induk": None, "frames": [
+        kunci(0, datang, []), kunci(datang, lama, [dalam], "motion", 60), kunci(datang + lama, s5["durasi"] - datang - lama, [dict(ibu6)])]})
+
+
+def squash_mendarat(data):
+    """Prinsip squash & stretch saat sampah mendarat: layer statis (satu kunci) dipecah jadi diam -> 4 tween pendek
+    (memipih, memanjang, sedikit memipih, normal) -> diam. Berporos di alas: tong = dasar gambar, semak = alas tumpukan
+    sampah (gambar semak selebar layar). Momen = kunci terakhir layer Gelas (pas dengan sfx masuk_tong / masuk_semak)."""
+    urutan = ((0, 1, 1), (2, 1.10, 0.86), (4, 0.96, 1.06), (6, 1.01, 0.98), (9, 1, 1))  # (frame, sx, sy)
+    for scene, nama, impact, poros in (("Opening", "Tempat_Sampah", 275, None), ("Scene_1", "Sampah_Semak", 262, (400, 880)),
+                                       ("Scene_7", "Tempat_Sampah", 367, None)):
+        sc = data["scenes"][scene]
+        l = next(l for l in sc["layers"] if l["nama"] == nama)
+        assert len(l["frames"]) == 1, (scene, nama)
+        el = l["frames"][0]["el"]
+        def skala(sx, sy):
+            out = []
+            for e in el:
+                a, b, c, d, tx, ty = e["m"]
+                w, h = data["ukuran"][e["n"]]
+                px, py = poros or (a * w / 2 + c * h + tx, b * w / 2 + d * h + ty)
+                out.append(dict(e, m=[a * sx, b * sy, c * sx, d * sy, px + (tx - px) * sx, py + (ty - py) * sy]))
+            return out
+        frames = [kunci(0, impact, el)]
+        for (f0, sx, sy), (f1, _, _) in zip(urutan, urutan[1:]):
+            frames.append(kunci(impact + f0, f1 - f0, skala(sx, sy), "motion", 50))
+        frames.append(kunci(impact + urutan[-1][0], sc["durasi"] - impact - urutan[-1][0], el))
+        l["frames"] = frames
+
+
+def garis_kejut(data):
+    """Garis kejut ala komik di belakang Dika untuk "KAN UDAH KUBILANG!" (s6_03, FLA 231). Satu kunci sepanjang S6;
+    alpha & denyut diatur hidup() dari kameraPada (waktu video). Tanpa atribut opacity di isi (Animate gagal impor)."""
+    import math
+    R, isi = 500, []
+    for i in range(28):
+        t, lebar = 2 * math.pi * i / 28, 0.05 if i % 2 else 0.035
+        r0 = 230 if i % 2 else 270
+        pt = [(R + r0 * math.cos(t - lebar), R + r0 * math.sin(t - lebar)), (R + 490 * math.cos(t), R + 490 * math.sin(t)),
+              (R + r0 * math.cos(t + lebar), R + r0 * math.sin(t + lebar))]
+        isi.append(f'<polygon points="{" ".join(f"{x:.0f},{y:.0f}" for x, y in pt)}" fill="{"#ffffff" if i % 2 else "#ffd84d"}" stroke="#3a3a3a" stroke-width="3"/>')
+    (ASET / "OVL_Garis_Kejut.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">'
+        f'<rect id="Kanvas" width="1000" height="1000" fill="#ffffff" opacity="0.004"/>{"".join(isi)}</svg>', encoding="utf-8")
+    data["ukuran"]["OVL_Garis_Kejut.svg"] = [1000, 1000]
+    sc = data["scenes"]["Scene_6"]
+    dika = next(l for l in sc["layers"] if l["nama"] == "Dika")
+    e = next(k for k in dika["frames"] if k["i"] <= 231 < k["i"] + k["d"])["el"][0]
+    w, h = data["ukuran"][e["n"]]
+    cx, cy = e["m"][0] * w / 2 + e["m"][4], e["m"][3] * h * 0.3 + e["m"][5]
+    pendayung = next(l for l in sc["layers"] if l["nama"] == "Pendayung")  # di belakang semua tokoh & perahu
+    sc["layers"].insert(sc["layers"].index(pendayung) + 1, {"nama": "Garis_Kejut", "tipe": "", "induk": None, "frames": [
+        kunci(0, sc["durasi"], [{"n": "OVL_Garis_Kejut.svg", "m": [1, 0, 0, 1, cx - R, cy - R], "p": [0, 0], "a": 1}])]})
+
+
 PINTU_TERAS = 480  # tengah pintu rumah Raka di BG_Teras_Banjir_Dekat (x 360-600, y 92-640)
 
 
@@ -632,7 +706,22 @@ def main():
     school_friends = []
     for pose, x, t in (("CHR_Dika_K02_Tepuk.svg", 1370, .41), ("CHR_Raka_K02_Kagum.svg", 1500, .37)):
         school_friends.append((pose, [t, 0, 0, t, x, 886 - 554 * t]))
-    add_layer("Scene_2", "BG", "Teman_Taman", [frame(0, 126, *school_friends)])
+    # dosen: "anak-anak tiba-tiba hilang" -> figuran tetap ada sepanjang S2, lalu di S3 memudar bersama latar taman saat ganti ke kelas
+    add_layer("Scene_2", "BG", "Teman_Taman", [frame(0, data["scenes"]["Scene_2"]["durasi"], *school_friends)])
+    s3 = data["scenes"]["Scene_3"]
+    bg3 = next(l for l in s3["layers"] if l["nama"] == "BG")["frames"]
+    kelas = next(k for k in bg3 if any(e["n"] == "BG_Kelas.svg" for e in k["el"]))
+    balik = next(k["i"] for k in bg3 if k["i"] > kelas["i"] and any(e["n"].startswith("BG_Taman_Sungai") for e in k["el"]))
+    kelas = kelas["i"]
+    pudar = lambda a: [{"n": n, "m": m, "p": [0, 0], "a": a} for n, m in school_friends]
+    # taman -> pudar keluar saat ke kelas -> kosong -> pudar masuk saat kembali ke taman -> tetap sampai akhir S3
+    add_layer("Scene_3", "BG", "Teman_Taman", [
+        {"i": 0, "d": kelas, "tw": None, "ease": 0, "el": pudar(1)},
+        {"i": kelas, "d": 14, "tw": "motion", "ease": 0, "el": pudar(1)},  # 14 frame = pudar latar lama (fla.tsx PUDAR)
+        {"i": kelas + 14, "d": 1, "tw": None, "ease": 0, "el": pudar(0)},
+        {"i": kelas + 15, "d": balik - kelas - 15, "tw": None, "ease": 0, "el": []},
+        {"i": balik, "d": 14, "tw": "motion", "ease": 0, "el": pudar(0)},
+        {"i": balik + 14, "d": s3["durasi"] - balik - 14, "tw": None, "ease": 0, "el": pudar(1)}])
 
     paddler, ukuran = buat_pendayung()
     data["ukuran"][paddler] = ukuran
@@ -660,6 +749,9 @@ def main():
     suasana(data)
     suasana_luar(data)
     teras_dekat(data)
+    sambung_s5_s6(data)
+    squash_mendarat(data)
+    garis_kejut(data)
     kamar_dekor(data)
     kamar_hujan(data)
     beri_kanvas(data)
