@@ -3,3 +3,4 @@ out
 .venv
 .env
 __pycache__
+MASTER_PROMPT.md
