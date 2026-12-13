@@ -366,22 +366,62 @@ def suasana(data):
     s6["layers"].insert(bg, {"nama": "Ibu", "tipe": "", "induk": None, "frames": [kunci(0, s6["durasi"], [
         {"n": "CHR_Ibu_I04_Memanggil.svg", "m": [sk, 0, 0, sk, PINTU_TERAS - sk * 347 / 2, 664 - sk * 596], "p": [0, 0]}])]})  # di ambang pintu
 
-    # Murid dilihat dari belakang di depan kamera: kelas tidak kosong. Kepala tertinggi menyentuh y=0, bahu kiri x=0.
-    def murid(x, y, rambut, hijab=False):
-        kepala = (f'<path d="M{x - 78} {y + 40}Q{x} {y - 122} {x + 78} {y + 40}L{x + 70} {y + 120}H{x - 70}Z" fill="#f4f4f4"/>' if hijab else
-                  f'<rect x="{x - 22}" y="{y + 70}" width="44" height="50" fill="#f1c7a5"/>'
-                  f'<ellipse cx="{x}" cy="{y + 36}" rx="62" ry="68" fill="{rambut}"/>')
+    # Murid dilihat dari belakang di depan kamera (gaya chibi seperti Raka/Dika): rambut beragam, kemeja SD berkerah,
+    # sandaran kursi di depan bahu. Dua kepala aset terpisah supaya bisa menoleh/mengangguk (hidup() di fla.tsx).
+    KULIT, SVG = "#f1c7a5", '<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="300" viewBox="0 0 1050 300">'
+
+    def badan(x, y):
         return (f'<path d="M{x - 120} 300Q{x - 116} {y + 120} {x} {y + 112}Q{x + 116} {y + 120} {x + 120} 300Z" fill="#fafafa" stroke="#d8d8d8" stroke-width="3"/>'
-                + kepala)
-    isi = "".join(murid(x, y, r, h) for x, y, r, h in ((120, 32, "#1d1a1a", False), (390, 52, "#2a2320", True),
-                                                       (660, 36, "#1d1a1a", False), (930, 44, "#262020", False)))
-    tulis("OVL_Murid_Kelas.svg", f'<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="300" viewBox="0 0 1050 300">{isi}</svg>')
+                f'<path d="M{x} {y + 118}V300" stroke="#e6e6e6" stroke-width="3"/>'  # lipatan punggung kemeja
+                f'<path d="M{x - 42} {y + 112}Q{x} {y + 132} {x + 42} {y + 112}L{x + 38} {y + 98}Q{x} {y + 116} {x - 38} {y + 98}Z" fill="#ffffff" stroke="#cfcfcf" stroke-width="3"/>')
+
+    def kursi(x):
+        return (f'<rect x="{x - 104}" y="236" width="208" height="70" rx="14" fill="#a8703f"/>'
+                f'<rect x="{x - 104}" y="236" width="208" height="16" rx="8" fill="#8a5a31"/>')
+
+    def kepala(x, y, gaya):
+        dasar = (f'<rect x="{x - 20}" y="{y + 84}" width="40" height="34" fill="{KULIT}"/>'
+                 f'<ellipse cx="{x - 62}" cy="{y + 54}" rx="12" ry="16" fill="{KULIT}"/><ellipse cx="{x + 62}" cy="{y + 54}" rx="12" ry="16" fill="{KULIT}"/>')
+        if gaya == "jabrik":  # pendek hitam, ujung jabrik seperti Raka
+            return (dasar + f'<ellipse cx="{x}" cy="{y + 42}" rx="66" ry="66" fill="#1d1a1a"/>'
+                    f'<path d="M{x - 62} {y + 22}L{x - 52} {y - 16}L{x - 30} {y + 2}L{x - 16} {y - 30}L{x + 4} {y - 4}L{x + 22} {y - 28}L{x + 34} {y + 2}L{x + 56} {y - 14}L{x + 64} {y + 24}Z" fill="#1d1a1a"/>'
+                    f'<path d="M{x - 30} {y + 30}Q{x - 6} {y + 18} {x + 18} {y + 34}" stroke="#3a3434" stroke-width="5" fill="none" stroke-linecap="round"/>')
+        if gaya == "cepol":  # rambut panjang dicepol di atas kepala, berikat rambut merah muda
+            return (dasar + f'<ellipse cx="{x}" cy="{y + 46}" rx="66" ry="66" fill="#2a2320"/>'
+                    f'<circle cx="{x}" cy="{y - 4}" r="30" fill="#2a2320"/>'
+                    f'<path d="M{x - 26} {y + 20}Q{x} {y + 30} {x + 26} {y + 20}" stroke="#e85d75" stroke-width="9" fill="none" stroke-linecap="round"/>'
+                    f'<path d="M{x - 40} {y + 56}Q{x} {y + 40} {x + 40} {y + 56}" stroke="#463b36" stroke-width="5" fill="none" stroke-linecap="round"/>')
+        if gaya == "kuncir":  # kuncir kuda: ikat rambut biru di belakang atas kepala, ekor rambut menjuntai ke punggung
+            return (dasar + f'<ellipse cx="{x}" cy="{y + 44}" rx="66" ry="66" fill="#2a2320"/>'
+                    f'<path d="M{x - 40} {y + 40}Q{x} {y + 24} {x + 40} {y + 40}" stroke="#463b36" stroke-width="5" fill="none" stroke-linecap="round"/>'
+                    f'<path d="M{x - 20} {y + 6}Q{x - 40} {y + 90} {x - 14} {y + 150}Q{x - 4} {y + 176} {x + 10} {y + 186}Q{x + 2} {y + 160} {x + 16} {y + 132}Q{x + 34} {y + 70} {x + 20} {y + 6}Z" fill="#1a1412"/>'
+                    f'<path d="M{x - 4} {y + 30}Q{x - 14} {y + 90} {x - 2} {y + 140}" stroke="#4a3d37" stroke-width="4" fill="none" stroke-linecap="round"/>'
+                    f'<rect x="{x - 24}" y="{y - 2}" width="48" height="18" rx="9" fill="#3d8bfd" stroke="#2364c4" stroke-width="3"/>')
+        if gaya == "cokelat":  # pendek cokelat tua dengan jambul kecil di ubun-ubun
+            return (dasar + f'<ellipse cx="{x}" cy="{y + 44}" rx="66" ry="66" fill="#5b3a24"/>'
+                    f'<path d="M{x - 8} {y - 18}Q{x + 26} {y - 30} {x + 18} {y}Q{x + 6} {y - 10} {x - 8} {y - 18}Z" fill="#5b3a24"/>'
+                    f'<path d="M{x - 34} {y + 26}Q{x} {y + 12} {x + 30} {y + 28}" stroke="#76503a" stroke-width="5" fill="none" stroke-linecap="round"/>')
+        # kerudung putih menjuntai ke bahu (tidak dipakai lagi: dari belakang terbaca kepala putih polos)
+        return (f'<path d="M{x - 80} {y + 52}Q{x - 80} {y - 36} {x} {y - 36}Q{x + 80} {y - 36} {x + 80} {y + 52}Q{x + 92} {y + 124} {x + 112} {y + 152}'
+                f'H{x - 112}Q{x - 92} {y + 124} {x - 80} {y + 52}Z" fill="#fbfbfb" stroke="#bdbdbd" stroke-width="4"/>'
+                f'<path d="M{x - 52} {y + 30}Q{x - 40} {y + 100} {x - 70} {y + 140}M{x + 52} {y + 30}Q{x + 40} {y + 100} {x + 70} {y + 140}" stroke="#d4d4d4" stroke-width="4" fill="none" stroke-linecap="round"/>'
+                f'<path d="M{x - 30} {y + 90}Q{x} {y + 130} {x + 30} {y + 90}" stroke="#d4d4d4" stroke-width="4" fill="none" stroke-linecap="round"/>')
+
+    MURID = ((120, 32, "cepol"), (390, 52, "kuncir"), (660, 36, "jabrik"), (930, 44, "cokelat"))
+    GERAK = {120: "OVL_Murid_Kepala_A.svg", 930: "OVL_Murid_Kepala_B.svg"}  # menoleh / mengangguk
+    isi = "".join(badan(x, y) + ("" if x in GERAK else kepala(x, y, g)) + kursi(x) for x, y, g in MURID)
+    tulis("OVL_Murid_Kelas.svg", f'{SVG}{isi}</svg>')
     data["ukuran"]["OVL_Murid_Kelas.svg"] = [1050, 300]
+    for x, y, g in MURID:
+        if x in GERAK:
+            tulis(GERAK[x], f'{SVG}{kepala(x, y, g)}</svg>')
+            data["ukuran"][GERAK[x]] = [1050, 300]
     s3 = data["scenes"]["Scene_3"]
     bg = next(l for l in s3["layers"] if l["nama"] == "BG")
     kelas = next(k for k in bg["frames"] if any(e["n"] == "BG_Kelas.svg" for e in k["el"]))
     a, b = kelas["i"], kelas["i"] + kelas["d"]
-    el = lambda alfa: [{"n": "OVL_Murid_Kelas.svg", "m": [1, 0, 0, 1, 720, 700], "p": [0, 0], "a": alfa}]  # kepala di atas kotak subtitle
+    el = lambda alfa: [{"n": n, "m": [1, 0, 0, 1, 720, 700], "p": [0, 0], "a": alfa}  # kepala di atas kotak subtitle
+                       for n in ("OVL_Murid_Kelas.svg", *GERAK.values())]
     s3["layers"].insert(0, {"nama": "Murid", "tipe": "", "induk": None, "frames": [
         kunci(0, a, []), kunci(a, 14, el(0), "motion"), kunci(a + 14, b - a - 28, el(1)), kunci(b - 14, 14, el(1), "motion"),
         kunci(b, 1, el(0)), kunci(b + 1, s3["durasi"] - b - 1, [])]})
@@ -451,7 +491,8 @@ def beri_kanvas(data):
     """Animate memangkas ruang kosong SVG saat impor (titik asal bergeser). Kanvas transparan penuh seperti di pose CHR_
     menjaga titik asal = (0,0) SVG. Perlu juga isi lain tanpa opacity: SVG yang SELURUH isinya ber-opacity gagal diimpor."""
     for nama in ("OVL_Arus_Sungai.svg", "OVL_Sampah_Sungai.svg", "OVL_Burung_A.svg", "OVL_Burung_B.svg", "OVL_Daun.svg",
-                 "OVL_Hujan.svg", "PROP_Sampah_Hanyut.svg", "OVL_Murid_Kelas.svg"):
+                 "OVL_Hujan.svg", "PROP_Sampah_Hanyut.svg", "OVL_Murid_Kelas.svg",
+                 "OVL_Murid_Kepala_A.svg", "OVL_Murid_Kepala_B.svg"):
         f = ASET / nama
         teks = f.read_text(encoding="utf-8")
         if 'id="Kanvas"' in teks:
@@ -559,6 +600,27 @@ def squash_mendarat(data):
             frames.append(kunci(impact + f0, f1 - f0, skala(sx, sy), "motion", 50))
         frames.append(kunci(impact + urutan[-1][0], sc["durasi"] - impact - urutan[-1][0], el))
         l["frames"] = frames
+
+
+def transisi_s7(data):
+    """S7: potongan keras (anak-anak memungut di semak -> sudah berdiri, Pak Ivan tiba-tiba di tong) diganti dip
+    terang singkat tanda waktu berlalu, lalu Pak Ivan berjalan masuk dari kanan layar (siklus jalan dari siklus_jalan.py)."""
+    sc = data["scenes"]["Scene_7"]
+    ivan = next(l for l in sc["layers"] if l["nama"] == "Pak_Ivan")["frames"]
+    k = next(i for i, f in enumerate(ivan) if f["el"])  # potongan = Pak Ivan pertama muncul (FLA 144)
+    potong, tiba, el = ivan[k]["i"], 36, ivan[k]["el"][0]  # 1,5 detik; berdiri sebelum Antisipasi (FLA 190)
+    w = data["ukuran"][el["n"]][0] * abs(el["m"][0])
+    luar = dict(el, m=[*el["m"][:4], 1920 + w + 20 if el["m"][0] < 0 else 1940, el["m"][5]])  # seluruh badan di luar kanan
+    assert ivan[k]["d"] > tiba + 6, ivan[k]
+    ivan[k:k + 1] = [kunci(potong, tiba, [luar], "motion", 60), kunci(potong + tiba, ivan[k]["d"] - tiba, [el])]
+    (ASET / "OVL_Terang.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">'
+          '<rect width="1920" height="1080" fill="#fff8ec"/></svg>', encoding="utf-8")
+    data["ukuran"]["OVL_Terang.svg"] = [1920, 1080]
+    terang = lambda a: [{"n": "OVL_Terang.svg", "m": [1, 0, 0, 1, 0, 0], "p": [0, 0], "a": a}]
+    masuk = 9  # FLA 135-144 ~ 6 frame video (timeline FLA dipercepat sebelum potongan), keluar 6 frame
+    sc["layers"].insert(0, {"nama": "Terang", "tipe": "", "induk": None, "frames": [
+        kunci(0, potong - masuk, []), kunci(potong - masuk, masuk, terang(0), "motion"), kunci(potong, 6, terang(1), "motion"),
+        kunci(potong + 6, 1, terang(0)), kunci(potong + 7, sc["durasi"] - potong - 7, [])]})
 
 
 def garis_kejut(data):
@@ -752,6 +814,7 @@ def main():
     sambung_s5_s6(data)
     squash_mendarat(data)
     garis_kejut(data)
+    transisi_s7(data)
     kamar_dekor(data)
     kamar_hujan(data)
     beri_kanvas(data)

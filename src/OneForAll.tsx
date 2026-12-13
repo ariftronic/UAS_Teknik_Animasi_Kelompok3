@@ -28,8 +28,8 @@ const Subtitle: React.FC<{ id: string; len: number }> = ({ id, len }) => {
 // Transisi iris ala kartun di perpindahan lokasi yang belum punya transisi di FLA
 // (Opening->S1 sudah mask gelas, S6->S7 dissolve, Kartu punya fade sendiri).
 const IRIS = 14;
-const IRIS_KELUAR = new Set(["Scene_3", "Scene_4"]);
-const IRIS_MASUK = new Set(["Scene_4", "Scene_5"]);
+const IRIS_KELUAR = new Set(["Scene_1", "Scene_3", "Scene_4"]);
+const IRIS_MASUK = new Set(["Scene_2", "Scene_4", "Scene_5"]);
 export const iris = (nama: string, f: number, durasi: number): string | undefined => {
   const buka = IRIS_MASUK.has(nama) ? interpolate(f, [0, IRIS], [0, 1], klem) : 1;
   const tutup = IRIS_KELUAR.has(nama) ? interpolate(f, [durasi - IRIS, durasi - 1], [1, 0], klem) : 1;

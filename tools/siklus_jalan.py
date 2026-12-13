@@ -37,8 +37,49 @@ def bergerak(data):
     return sorted(hasil)
 
 
+def potong(pts, cx, kiri):
+    """Poligon (garis lurus) dipotong setengah bidang x <= cx (kiri) atau x >= cx (Sutherland-Hodgman)."""
+    di = (lambda q: q[0] <= cx) if kiri else (lambda q: q[0] >= cx)
+    out = []
+    for a, b in zip(pts, pts[1:] + pts[:1]):
+        if di(a): out.append(a)
+        if di(a) != di(b):
+            t = (cx - a[0]) / (b[0] - a[0])
+            out.append((cx, a[1] + t * (b[1] - a[1])))
+    return out
+
+
+def rapikan(teks):
+    """Pose ekspor Figma lain (Pak Ivan): satu grup "Kaki" (celana satu poligon) dan Lengan_Kiri/Lengan_Kanan.
+    Kaki dibelah di selangkangan jadi "Kaki kiri"/"Kaki kanan" supaya bisa diangkat bergantian."""
+    if "Kaki kiri" in teks or 'id="Kaki"' not in teks:
+        return teks
+    ET.register_namespace("", SVG[1:-1])
+    svg = ET.fromstring(teks)
+    for n in svg.iter():
+        if n.get("id") in ("Lengan_Kiri", "Lengan_Kanan"):
+            n.set("id", n.get("id").replace("_K", " k"))
+    kaki = next(n for n in svg.iter() if n.get("id") == "Kaki")
+    x0, _, x1, _ = kotak_grup(kaki)
+    cx = (x0 + x1) / 2
+    sisi = {True: ET.Element(SVG + "g", {"id": "Kaki kiri"}), False: ET.Element(SVG + "g", {"id": "Kaki kanan"})}
+    for c in list(kaki):
+        pts = titik_path(c.get("d"))
+        a, b = min(q[0] for q in pts), max(q[0] for q in pts)
+        if a < cx - 5 and b > cx + 5 and not re.search(r"[CQS]", c.get("d")):  # celana: belah di tengah
+            for kiri in (True, False):
+                q = potong(pts, cx + (1 if kiri else -1), kiri)  # tumpang 1 px supaya tidak ada celah
+                sisi[kiri].append(ET.Element(c.tag, {**c.attrib, "id": c.get("id") + ("_kiri" if kiri else "_kanan"),
+                                                       "d": "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in q) + "Z"}))
+        else:
+            sisi[(a + b) / 2 < cx].append(ET.Element(c.tag, dict(c.attrib)))
+        kaki.remove(c)
+    kaki.extend([sisi[True], sisi[False]])
+    return ET.tostring(svg, encoding="unicode")
+
+
 def siklus(nama):
-    teks = (ASET / nama).read_text(encoding="utf-8")
+    teks = rapikan((ASET / nama).read_text(encoding="utf-8"))
     rok = "Rok " in teks  # gamis/rok panjang: langkah kecil
     angkat, sudut_lengan = (10, 9) if rok else (30, 16)
     keluar = []
@@ -70,7 +111,7 @@ def samping(nama, arah=1):
     svg = ET.parse(ASET / nama).getroot()
     induk = {c: p for p in svg.iter() for c in p}
     node = {n.get("id"): n for n in svg.iter() if n.get("id")}
-    wajah = node.get("Wajah asli")
+    wajah = node.get("Wajah asli", node.get("Kepala"))  # Kepala: ekspor Figma Pak Ivan
     if wajah is None:
         return None
     x0, _, x1, _ = kotak_grup(wajah)
@@ -81,11 +122,12 @@ def samping(nama, arah=1):
         p.insert(list(p).index(n), g)
         p.remove(n)
         g.append(n)
-    for id_ in ("Group 22", "Group 31", "Mulut", "Vector 147", "Vector 148", "Mata", "Alis"):
+    for id_ in ("Group 22", "Group 31", "Mulut", "Vector 147", "Vector 148", "Mata", "Alis", "Kumis", "Pipi"):
         if id_ in node:
             bungkus(node[id_], 0.13 * w * arah)
-    if "Vector 143" in node:  # hidung paling dekat ke kamera: bergeser paling jauh
-        bungkus(node["Vector 143"], 0.19 * w * arah)
+    for hidung in ("Vector 143", "Hidung"):  # hidung paling dekat ke kamera: bergeser paling jauh
+        if hidung in node:
+            bungkus(node[hidung], 0.19 * w * arah)
     jauh, dekat = ("Group 26", "Group 28") if arah > 0 else ("Group 28", "Group 26")  # 26 = telinga kanan
     if jauh in node:  # telinga yang jauh tertutup kepala
         induk[node[jauh]].remove(node[jauh])
@@ -103,7 +145,7 @@ def main():
     peta = {}
     for nama in bergerak(data):
         teks = (ASET / nama).read_text(encoding="utf-8")
-        if "Kaki kiri" not in teks:
+        if "Kaki kiri" not in rapikan(teks):
             continue
         frames = siklus(nama)
         for f in frames:

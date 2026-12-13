@@ -128,7 +128,8 @@ export const jalan = (l: Layer, f: number, els: El[]): { els: El[]; gaya?: React
   const [a, b, c, d, tx, ty] = el.m, dy = -langkah * 10 * skala;
   // pose 3/4 menghadap arah jalan (_S.svg menghadap kanan, dicerminkan saat ke kiri; tools/siklus_jalan.py)
   const fr = frames[Math.floor(fase * frames.length) % frames.length], sm = fr.replace(".svg", "_S.svg");
-  const cermin = vx < 0 && UKURAN[sm] ? [-a, -b, a * w + tx, b * w + ty] : [a, b, tx, ty];
+  // dicerminkan bila arah hadap (tanda a) tidak sesuai arah jalan; pose yang sudah dicerminkan (a < 0) tetap menghadap kiri
+  const cermin = UKURAN[sm] && (vx < 0) === (a > 0) ? [-a, -b, a * w + tx, b * w + ty] : [a, b, tx, ty];
   const [a2, b2, tx2, ty2] = cermin;
   const baru = [...els];
   baru[i] = { ...el, n: UKURAN[sm] ? sm : fr,
@@ -193,6 +194,18 @@ export const hidup = (scene: string, l: Layer, vf: number, els: El[], durasi: nu
       const [w, h] = UKURAN[e.n] ?? [1000, 1000], cx = e.m[4] + (e.m[0] * w) / 2, cy = e.m[5] + (e.m[3] * h) / 2;
       return { ...e, m: [e.m[0] * k, e.m[1], e.m[2], e.m[3] * k, cx + (e.m[4] - cx) * k, cy + (e.m[5] - cy) * k] };
     }), kam?.[3] ?? 0);
+  }
+  if (l.nama === "Murid") { // kelas hidup: kepala A sesekali menoleh, kepala B mengangguk (langkah 8, berporos di leher)
+    const t8 = vf - (vf % 8), p = t8 % 120;
+    const sudut: Record<string, [number, number[]]> = {
+      "OVL_Murid_Kepala_A.svg": [p < 40 ? -0.16 * Math.sin((p / 40) * Math.PI) : 0, [120, 150]],
+      "OVL_Murid_Kepala_B.svg": [(p + 60) % 120 < 32 ? 0.09 * Math.sin((((p + 60) % 120) / 32) * 2 * Math.PI) : 0, [930, 160]],
+    };
+    out = out.map((e) => {
+      if (!("n" in e) || !sudut[e.n] || !sudut[e.n][0]) return e;
+      const [r, poros] = sudut[e.n], [px, py] = titik(e.m, poros), co = Math.cos(r), si = Math.sin(r), [a, b, c, d, tx, ty] = e.m;
+      return { ...e, m: [co * a - si * b, si * a + co * b, co * c - si * d, si * c + co * d, co * (tx - px) - si * (ty - py) + px, si * (tx - px) + co * (ty - py) + py] };
+    });
   }
   if (scene === "Scene_4") {
     if (l.nama === "Hujan_Jendela") out = geser(out, 0, (t * 16) % 120); // tegak saja: lebar pola pas menutup kaca

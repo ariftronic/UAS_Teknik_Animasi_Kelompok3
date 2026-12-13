@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1180" viewBox="0 0 880 1180" fill="none"><rect id="Kanvas_Pose" width="880" height="1180" fill="#ffffff" opacity="0.004" />
+<g id="ANIMASI KARAKTER 2 â Key Pose &amp; Timing (24 fps)">
+<g id="PAK IVAN â &quot;Three point!&quot; (Scene 1, Shot 04â05)">
+<g id="2. Antisipasi">
+<g id="2. Antisipasi_2" clip-path="url(#clip0_0_1)">
+<g id="2. Antisipasi_3">
+<g id="Karakter">
+<g id="Rambut_Belakang">
+<path id="Vector" d="M340 375.35C431.127 375.35 505 324.31 505 261.35C505 198.389 431.127 147.35 340 147.35C248.873 147.35 175 198.389 175 261.35C175 324.31 248.873 375.35 340 375.35Z" fill="#1E1E1E" />
+</g>
+<g id="Kaki">
+<path id="Vector_2" d="M250 788.6H430L435 1111.6H355L340 864.6L325 1111.6H245L250 788.6Z" fill="#36456B" />
+<path id="Vector_3" d="M285 1124.9C305.987 1124.9 323 1119.8 323 1113.5C323 1107.2 305.987 1102.1 285 1102.1C264.013 1102.1 247 1107.2 247 1113.5C247 1119.8 264.013 1124.9 285 1124.9Z" fill="#D9A07E" />
+<path id="Vector_4" d="M395 1124.9C415.987 1124.9 433 1119.8 433 1113.5C433 1107.2 415.987 1102.1 395 1102.1C374.013 1102.1 357 1107.2 357 1113.5C357 1119.8 374.013 1124.9 395 1124.9Z" fill="#D9A07E" />
+<path id="Vector_5" d="M285 1142C315.928 1142 341 1135.19 341 1126.8C341 1118.4 315.928 1111.6 285 1111.6C254.072 1111.6 229 1118.4 229 1126.8C229 1135.19 254.072 1142 285 1142Z" fill="#6B4A2B" />
+<path id="Vector_6" d="M395 1142C425.928 1142 451 1135.19 451 1126.8C451 1118.4 425.928 1111.6 395 1111.6C364.072 1111.6 339 1118.4 339 1126.8C339 1135.19 364.072 1142 395 1142Z" fill="#6B4A2B" />
+</g>
+<g id="Lengan_Kiri">
+<path id="Vector_7" d="M190 546.35C175.333 631.85 174.667 715.766 188 798.1C196 813.933 208.333 818.683 225 812.35C233.667 806.016 236 796.516 232 783.85C222.667 711.016 224.667 639.766 238 570.1L190 546.35Z" fill="#D9A07E" />
+</g>
+<g id="Lengan_Kanan">
+<path id="Vector_8" d="M494.082 562.55C454.475 640.579 404.355 709.683 343.723 769.861C327.61 778.472 314.639 775.642 304.811 761.373C301.535 751.462 305.36 742.409 316.284 734.213C367.904 679.637 409.284 620.182 440.424 555.849L494.082 562.55Z" fill="#D9A07E" />
+</g>
+<g id="Leher">
+<path id="Vector_9" d="M356 418.1H324C315.163 418.1 308 424.905 308 433.3V459.9C308 468.294 315.163 475.1 324 475.1H356C364.837 475.1 372 468.294 372 459.9V433.3C372 424.905 364.837 418.1 356 418.1Z" fill="#C98E6A" />
+</g>
+<g id="Badan">
+<path id="Vector_10" d="M230 465.6C303.333 452.933 376.667 452.933 450 465.6L510 570.1C500 585.933 485 592.266 465 589.1L460 798.1C380 810.766 300 810.766 220 798.1L215 589.1C195 592.266 180 585.933 170 570.1L230 465.6Z" fill="url(#paint0_linear_0_1)" />
+<path id="Vector_11" d="M280 460.85L340 479.85L310 515L280 460.85ZM400 460.85L340 479.85L370 515L400 460.85Z" fill="#D9541A" />
+<path id="Vector_12" d="M348 479.85H332V565.35H348V479.85Z" fill="#E0631A" />
+<path id="Vector_13" d="M454 781H226C223.791 781 222 782.701 222 784.8V798.1C222 800.199 223.791 801.9 226 801.9H454C456.209 801.9 458 800.199 458 798.1V784.8C458 782.701 456.209 781 454 781Z" fill="#2A2A2A" />
+<path id="Vector_14" d="M349 782.899H331C329.343 782.899 328 784.175 328 785.749V797.149C328 798.723 329.343 799.999 331 799.999H349C350.657 799.999 352 798.723 352 797.149V785.749C352 784.175 350.657 782.899 349 782.899Z" fill="#C9A227" />
+</g>
+<g id="Kepala">
+<path id="Vector_15" d="M192 338.299C206.359 338.299 218 327.241 218 313.599C218 299.958 206.359 288.899 192 288.899C177.641 288.899 166 299.958 166 313.599C166 327.241 177.641 338.299 192 338.299Z" fill="#D9A07E" />
+<path id="Vector_16" d="M488 338.299C502.359 338.299 514 327.241 514 313.599C514 299.958 502.359 288.899 488 288.899C473.641 288.899 462 299.958 462 313.599C462 327.241 473.641 338.299 488 338.299Z" fill="#D9A07E" />
+<path id="Vector_17" d="M340 441.85C422.843 441.85 490 382.303 490 308.85C490 235.396 422.843 175.85 340 175.85C257.157 175.85 190 235.396 190 308.85C190 382.303 257.157 441.85 340 441.85Z" fill="url(#paint1_radial_0_1)" />
+</g>
+<g transform="translate(294.8 0) scale(0.86 1) translate(-340.0 0)"><g id="Pipi">
+<path id="Vector_18" opacity="0.5" d="M245 373.45C260.464 373.45 273 367.921 273 361.1C273 354.279 260.464 348.75 245 348.75C229.536 348.75 217 354.279 217 361.1C217 367.921 229.536 373.45 245 373.45Z" fill="#FF9DA0" />
+<path id="Vector_19" opacity="0.5" d="M435 373.45C450.464 373.45 463 367.921 463 361.1C463 354.279 450.464 348.75 435 348.75C419.536 348.75 407 354.279 407 361.1C407 367.921 419.536 373.45 435 373.45Z" fill="#FF9DA0" />
+</g>
+</g><g transform="translate(294.8 0) scale(0.86 1) translate(-340.0 0)"><path d="M374.0 321.2Q395.0 321.2 416.0 321.2" stroke="#090707" stroke-width="4.0" stroke-linecap="round" fill="none" /><path d="M374.0 321.2Q395.0 321.2 416.0 321.2" stroke="#090707" stroke-width="4.0" stroke-linecap="round" fill="none" /><path d="M369.0 305.8Q395.0 314.9 421.0 305.8" stroke="#090707" stroke-width="4.7" stroke-linecap="round" fill="none" /><path d="M375.0 321.2Q395.0 335.8 415.0 321.2" stroke="#090707" stroke-width="4.0" stroke-linecap="round" fill="none" /><path d="M264.0 321.2Q285.0 321.2 306.0 321.2" stroke="#090707" stroke-width="4.0" stroke-linecap="round" fill="none" /><path d="M264.0 321.2Q285.0 321.2 306.0 321.2" stroke="#090707" stroke-width="4.0" stroke-linecap="round" fill="none" /><path d="M259.0 305.8Q285.0 314.9 311.0 305.8" stroke="#090707" stroke-width="4.7" stroke-linecap="round" fill="none" /><path d="M265.0 321.2Q285.0 335.8 305.0 321.2" stroke="#090707" stroke-width="4.0" stroke-linecap="round" fill="none" /></g><g transform="translate(294.8 0) scale(0.86 1) translate(-340.0 0)"><g id="Alis">
+<path id="Vector_30" d="M267 275.6C278.333 271.167 289.667 278.767 301 298.4M413 275.6C401.667 271.167 390.333 278.767 379 298.4" stroke-width="11.6962" stroke-linecap="round" stroke="#1E1E1E" />
+</g>
+</g><g transform="translate(294.8 0) scale(0.86 1) translate(-340.0 0)"><g><ellipse cx="341.4" cy="390.3" rx="10.4" ry="12.0" fill="#5a1414" /><ellipse cx="341.4" cy="395.7" rx="6.2" ry="4.2" fill="#e46f6f" /></g></g><g transform="translate(273.9 0) scale(0.86 1) translate(-340.0 0)"><g id="Hidung">
+<path id="Vector_32" d="M330 342.1C336.667 350.966 343.333 350.966 350 342.1" stroke-width="4.8734" stroke-linecap="round" stroke="#B8775A" />
+</g>
+</g><g transform="translate(294.8 0) scale(0.86 1) translate(-340.0 0)"><g id="Kumis">
+<path id="Vector_33" d="M292 372.5C309.333 363.633 325.333 362.366 340 368.7C354.667 362.366 370.667 363.633 388 372.5C370.667 380.1 354.667 381.366 340 376.3C325.333 381.366 309.333 380.1 292 372.5Z" fill="#1E1E1E" />
+</g>
+</g><g id="Rambut_Depan">
+<path id="Vector_34" d="M190 292.7C188.667 210.367 238.667 167.3 340 163.5C441.333 167.3 491.333 210.367 490 292.7C478 252.8 455.333 228.1 422 218.6C367.333 232.533 312.667 232.533 258 218.6C224.667 228.1 202 252.8 190 292.7Z" fill="#1E1E1E" />
+</g>
+</g>
+</g>
+<g id="Gelas_EsTeh" clip-path="url(#clip1_0_1)">
+<g id="Sedotan">
+<path id="Vector_35" d="M321.312 729.762L326.55 732.563L313.912 757.462L309.176 755.738L321.312 729.762Z" fill="#E94F4F" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round" stroke="#2E2A24" />
+</g>
+<g id="Badan_2">
+<path id="Vector_36" d="M286.285 747.406L328.909 762.92L299.611 823.769L269.616 812.852L286.285 747.406Z" fill="#E6F5FA" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round" stroke="#2E2A24" />
+<path id="Vector_37" opacity="0.75" d="M275.687 790.032L309.628 802.386L300.042 822.585L270.047 811.668L275.687 790.032Z" fill="#C9874A" />
+<path id="Vector_38" opacity="0.9" d="M292.884 758.747L296.041 759.897L276.723 805.606L274.355 804.744L292.884 758.747Z" fill="white" />
+</g>
+<g id="Tutup">
+<path id="Vector_39" d="M284.851 741.52C304.995 736.933 321.308 742.871 333.79 759.333L331.492 765.648L282.553 747.835L284.851 741.52Z" fill="#F7FCFE" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round" stroke="#2E2A24" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1" x1="170" y1="456.1" x2="170" y2="807.6" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F7893B" />
+<stop offset="1" stop-color="#E0631A" />
+</linearGradient>
+<radialGradient id="paint1_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(325 282.25) scale(210 186.2)">
+<stop stop-color="#F7D2B2" />
+<stop offset="1" stop-color="#D9A07E" />
+</radialGradient>
+<clipPath id="clip0_0_1">
+<rect width="880" height="1180" fill="white" />
+</clipPath>
+<clipPath id="clip1_0_1">
+<rect width="67.2" height="100.8" fill="white" transform="translate(286.366 715.255) rotate(20)" />
+</clipPath>
+</defs>
+</svg>
